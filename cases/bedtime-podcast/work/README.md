@@ -17,12 +17,11 @@ uv run tools/script.py validate scripts --config collections.yaml --root scripts
 
 このフォルダをコピーし、コピー先のルートから実行します。シリーズの設定は [podcast.yaml](podcast.yaml)、作成手順は [AGENTS.md](AGENTS.md) にあります。
 
-- [草の先に露がつく朝](scripts/nature-at-night/2026/2026-11-21-morning-dew.md) — 身近な自然をたどる独り語り。
-- [風呂敷を結んでほどく](scripts/everyday-culture/2026/2026-11-22-folding-furoshiki.md) — 暮らしの道具についての二人の対話。
+- [Where the Container Abstraction Leaks](scripts/linux-internals/2026/2026-11-24-container-internals-edge-cases.md) — Docker の内部をカーネルの部品とエッジケースまでたどる、英語の先生と生徒の対話。
 
 ```sh
 uv run tools/script.py validate scripts --config podcast.yaml --root scripts
-uv run tools/script.py extract scripts/nature-at-night/2026/2026-11-21-morning-dew.md
+uv run tools/script.py extract scripts/linux-internals/2026/2026-11-24-container-internals-edge-cases.md
 ```
 
 ### シリーズを追加する
@@ -50,7 +49,7 @@ walking-notes:
 以下は二人の台本を選び、抽出した話者IDを合成音声へ割り当てる例です。変換には Python の標準ライブラリを使います。JSON は対話台本パーサーが受け取れる YAML の部分集合です。作成したファイルは一時ディレクトリに置きます。
 
 ```sh
-episode=scripts/everyday-culture/2026/2026-11-22-folding-furoshiki.md
+episode=scripts/linux-internals/2026/2026-11-24-container-internals-edge-cases.md
 workdir="$(mktemp -d)"
 
 uv run tools/script.py extract "$episode" > "$workdir/episode.json" &&
@@ -60,7 +59,7 @@ import sys
 from pathlib import Path
 
 episode = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-voices = {"host": "ja-JP-NanamiNeural", "guest": "ja-JP-KeitaNeural"}
+voices = {"teacher": "en-US-AndrewMultilingualNeural", "student": "en-US-AvaMultilingualNeural"}
 dialogue = {
     "cast": {speaker["id"]: voices[speaker["id"]] for speaker in episode["speakers"]},
     "lines": [

@@ -1,4 +1,4 @@
-default_collection: nature-at-night
+default_collection: linux-internals
 
 defaults:
   target_minutes: 10
@@ -7,13 +7,9 @@ defaults:
   characters_per_minute: 300
 
 collections:
-  nature-at-night:
-    name: 夜の自然便り
-    scope: 身近な草木や天気を、ひとつの観察からたどる
-    target_minutes: 7
-  everyday-culture:
-    name: 暮らしの手ざわり
-    scope: 暮らしの道具や習慣を、使うときの手順や感覚からたどる
-    target_minutes: 6
+  linux-internals:
+    name: Linux の根っこ
+    scope: Linux とコンテナの仕組みを、カーネルの部品とエッジケースまで分解して中上級者向けにたどる（英語）
+    target_minutes: 35
     format: dialogue
-    tone: 短い問いと穏やかな受け答えで進める
+    tone: 英語の先生と生徒の対話。生徒が実運用の不具合から問い、先生がカーネルの挙動と例外まで掘り下げる

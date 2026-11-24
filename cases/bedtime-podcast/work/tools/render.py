@@ -20,6 +20,8 @@ VOICES = {
     "narrator": {"voice": "ja-JP-ShioriNeural", "rate": "-12%"},
     "host": {"voice": "ja-JP-ShioriNeural", "rate": "-10%"},
     "guest": {"voice": "ja-JP-DaichiNeural", "rate": "-10%"},
+    "teacher": {"voice": "en-US-AndrewMultilingualNeural", "rate": "-5%"},
+    "student": {"voice": "en-US-AvaMultilingualNeural", "rate": "-5%"},
 }
 
 
