@@ -1,0 +1,15 @@
+default_collection: linux-internals
+
+defaults:
+  target_minutes: 10
+  format: monologue
+  tone: ゆっくりとした、穏やかな語り口
+  characters_per_minute: 300
+
+collections:
+  linux-internals:
+    name: Linux の根っこ
+    scope: Linux とコンテナの仕組みを、カーネルの部品とエッジケースまで分解して中上級者向けにたどる（英語）
+    target_minutes: 35
+    format: dialogue
+    tone: 英語の先生と生徒の対話。生徒が実運用の不具合から問い、先生がカーネルの挙動と例外まで掘り下げる
