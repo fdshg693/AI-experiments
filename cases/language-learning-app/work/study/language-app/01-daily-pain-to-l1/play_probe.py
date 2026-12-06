@@ -5,7 +5,7 @@
 """Google Play（日本）の検索上位アプリの数値とレビューを取る。
 
   uv run play_probe.py scan queries.txt [out.json] [lang] [country]  # 検索語ごとに上位6件の★・評価数・インストール数・最終更新日
-  uv run play_probe.py reviews <appId>... # 新しいレビュー150件の★分布と★2以下の本文
+  uv run play_probe.py reviews <appId>... [lang=en country=us]  # 新しいレビュー150件の★分布と★2以下の本文（既定は ja/jp）
 
 scan は out.json（既定 result.json）に全件を書く。更新日が取れないアプリは、評価0・インストール100未満の新しいアプリが多い。
 """
@@ -62,9 +62,14 @@ def scan(path, outpath="result.json", lang="ja", country="jp"):
     json.dump(out, open(outpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-def show_reviews(app_ids):
-    for aid in app_ids:
-        rs, _ = reviews(aid, lang="ja", country="jp", sort=Sort.NEWEST, count=150)
+def show_reviews(args):
+    opts = dict(a.split("=", 1) for a in args if "=" in a)
+    lang, country = opts.get("lang", "ja"), opts.get("country", "jp")
+    for aid in [a for a in args if "=" not in a]:
+        rs, _ = reviews(aid, lang=lang, country=country, sort=Sort.NEWEST, count=150)
+        if not rs:
+            print(f"\n## {aid} 0件（{lang}/{country}）")
+            continue
         dist = dict(sorted(collections.Counter(r["score"] for r in rs).items()))
         print(
             f"\n## {aid} {len(rs)}件 ★分布 {dist} 期間 {rs[-1]['at'].date()}〜{rs[0]['at'].date()}"
