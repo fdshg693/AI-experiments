@@ -1,7 +1,0 @@
-# Google Play（日本）の検索上位 6 件の数値を取る（既定は queries.txt → result.json。例: just scan queries.txt out.json en us）
-scan file="queries.txt" *rest:
-    uv run play_probe.py scan {{file}} {{rest}}
-
-# 新しいレビュー150件の★分布と★2以下の本文（例: just reviews io.linga lang=en country=us）
-reviews +ids:
-    uv run play_probe.py reviews {{ids}}
