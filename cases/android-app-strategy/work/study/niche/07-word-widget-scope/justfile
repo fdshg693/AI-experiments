@@ -1,0 +1,7 @@
+# 検索語ごとの上位 6 件（06 の play_probe.py を使う。既定は queries.txt → scan.json）
+scan file="queries.txt" out="scan.json":
+    uv run ../06-pivot-options/play_probe.py scan {{file}} {{out}}
+
+# scan の結果の各アプリの説明文から、機能の有無を語で判定する
+features scan="scan.json" out="features.json":
+    uv run feature_probe.py {{scan}} {{out}}
