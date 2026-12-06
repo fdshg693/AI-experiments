@@ -1,4 +1,4 @@
-# Google Play の検索上位の数値を取る（既定は日本・日本語で result.json に書く。例: just scan queries-deep-en.txt out.json en us）
+# Google Play（日本）の検索上位 6 件の数値を取る（既定は queries.txt → result.json。例: just scan queries.txt out.json en us）
 scan file="queries.txt" *rest:
     uv run play_probe.py scan {{file}} {{rest}}
 
