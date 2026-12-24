@@ -1,0 +1,6 @@
+# textgraph: scaffold/README.md is copied into each case; its sample links point at files
+# that only exist in a case that adopted the decisions template.
+ignore_targets = [
+  "work/decisions",
+  "work/decisions/0001-store-settings-in-ini.md",
+]
