@@ -11,7 +11,7 @@ git clone https://github.com/fdshg693/AI-experiments.git
 cd AI-experiments
 ```
 
-アンブレラと一緒に使う場合は、そのルートで `just sub-init`、`just links-sync`、`just sub-hooks-install` を実行する。共有 plans とコミット手順へのリンクが作られ、共通の Git フックを利用できる。ケースの開始・再開は単独 clone でも同じ手順で行える。
+アンブレラと一緒に使う場合は、そのルートで `just sub-init`、`just links-sync`、`just sub-hooks-install` を実行する。プランのルールとコミット手順へのリンクが作られ、共通の Git フックを利用できる。ケースの開始・再開は単独 clone でも同じ手順で行える。
 
 ## 構成
 

@@ -17,7 +17,6 @@
 /.skill-tools/
 
 # Links created by `just links-sync`
-/plans
 /.claude/skills/committing
 
 # Local dependencies, caches and OS files
